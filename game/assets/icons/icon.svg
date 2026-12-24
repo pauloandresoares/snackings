@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#6010A0"/>
+  <path d="M136 210 L176 120 L226 180 L256 100 L286 180 L336 120 L376 210 Z" fill="#F0D040" stroke="#F0A000" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="136" y="210" width="240" height="34" rx="10" fill="#F0D040" stroke="#F0A000" stroke-width="10"/>
+  <text x="256" y="420" font-family="sans-serif" font-size="190" font-weight="bold" text-anchor="middle" fill="#F0D040" stroke="#400080" stroke-width="10">SK</text>
+</svg>

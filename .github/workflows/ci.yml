@@ -1,0 +1,59 @@
+name: CI
+
+# Import, typed-script compile, unit tests and boot smoke run on every git-flow branch.
+# On develop, main and manual runs the debug APK is also exported, only to prove the export works (not uploaded);
+# the APK to install comes from the release workflow.
+on:
+  push:
+    branches: [develop, main, 'feature/**', 'bugfix/**', 'release/**', 'hotfix/**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/Ferramentas/Godot
+          key: godot-editor-4.7.2
+      - name: Godot
+        run: tools/setup-godot.sh && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Import, tests and smoke run
+        run: tools/test.sh
+
+  apk:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/Ferramentas/Godot
+            ~/.local/share/godot/export_templates
+          key: godot-editor-templates-4.7.2
+      - name: Godot and Android templates
+        run: tools/setup-godot.sh --templates && echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Debug key (throwaway key when the developer key secret is absent)
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          ks="$RUNNER_TEMP/debug.keystore"
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "$DEBUG_KEYSTORE_BASE64" | base64 --decode > "$ks"
+          else
+            keytool -genkeypair -keystore "$ks" -storepass android -keypass android -alias androiddebugkey \
+              -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000 -noprompt
+          fi
+          echo "SNK_DEBUG_KEYSTORE=$ks" >> "$GITHUB_ENV"
+      - name: Export debug APK
+        run: tools/build-apk.sh

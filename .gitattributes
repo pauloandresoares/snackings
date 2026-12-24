@@ -1,0 +1,8 @@
+# Editable art sources live in Git LFS. Game-ready assets stay small and in plain Git.
+art_source/**/*.blend filter=lfs diff=lfs merge=lfs -text
+art_source/**/*.glb filter=lfs diff=lfs merge=lfs -text
+art_source/**/*.png filter=lfs diff=lfs merge=lfs -text
+art_source/**/*.kra filter=lfs diff=lfs merge=lfs -text
+art_source/**/*.psd filter=lfs diff=lfs merge=lfs -text
+art_source/**/*.wav filter=lfs diff=lfs merge=lfs -text
+art_source/**/*.flac filter=lfs diff=lfs merge=lfs -text

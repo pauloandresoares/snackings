@@ -1,0 +1,46 @@
+; Engine configuration file.
+; Godot version is pinned in docs/ENVIRONMENT.md (ADR 0001).
+
+config_version=5
+
+[application]
+
+config/name="SnacKings"
+config/description="Kitchen battles between armies of snacks."
+config/version="0.1.0"
+run/main_scene="res://scenes/boot/boot.tscn"
+config/quit_on_go_back=false
+config/icon="res://assets/icons/icon.svg"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+boot_splash/bg_color=Color(0.992, 0.941, 0.878, 1)
+boot_splash/show_image=false
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/window_width_override=540
+window/size/window_height_override=960
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[debug]
+
+gdscript/warnings/untyped_declaration=2
+gdscript/warnings/inferred_declaration=0
+gdscript/warnings/unsafe_property_access=1
+gdscript/warnings/unsafe_method_access=1
+gdscript/warnings/unsafe_cast=1
+gdscript/warnings/unsafe_call_argument=1
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

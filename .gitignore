@@ -1,0 +1,19 @@
+# Godot / build outputs
+.godot/
+game/.godot/
+builds/
+*.apk
+*.aab
+*.idsig
+# Signing material never goes to Git
+*.keystore
+*.jks
+# Secrets
+.env
+.env.*
+# Local tooling
+.venv/
+__pycache__/
+*.blend1
+/generated/
+.idea/
